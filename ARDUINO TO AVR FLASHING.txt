@@ -1,0 +1,1 @@
+avrdude -c avrisp -P COM3 -b 19200 -p m32 -U flash:w:"D:\program\programs setup\PICkit3 Programmer Application Setup v3.10\FR_PROJECT.X\dist\default\production\FR_PROJECT.X.production.hex":i
