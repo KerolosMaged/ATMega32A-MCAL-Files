@@ -49,18 +49,12 @@ void USART_VoidInit( void){
     #endif
 
     /* Char size */
-    #if USART_Character_Size == Six_bit
-        SET_BIT(Local_UCSRC, UCSZ0);
-    #elif USART_Character_Size == Seven_bit
-        SET_BIT(Local_UCSRC, UCSZ1);
-    #elif USART_Character_Size == Eight_bit
-        SET_BIT(Local_UCSRC, UCSZ1);
-        SET_BIT(Local_UCSRC, UCSZ0);
-    #elif USART_Character_Size == Nine_bit
-        SET_BIT(UCSRB, UCSZ2);
-        SET_BIT(Local_UCSRC, UCSZ1);
-        SET_BIT(Local_UCSRC, UCSZ0);
-    #endif
+
+
+    SET_BIT(UCSRB, UCSZ2);
+    SET_BIT(Local_UCSRC, UCSZ1);
+    SET_BIT(Local_UCSRC, UCSZ0);
+
 
     /* Write once */
     UCSRC = Local_UCSRC;
